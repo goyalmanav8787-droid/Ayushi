@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ayushi - My Forever Love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(120deg,#ff5f6d,#ffc371);
+overflow-x:hidden;
+color:white;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+color:#ff3b6f;
+border:none;
+padding:12px 18px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+z-index:999;
+}
+
+/* SECTIONS */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+h1{font-size:60px;}
+h2{font-size:40px;margin-bottom:20px;}
+p{font-size:22px;max-width:850px;line-height:1.6;margin-top:20px;}
+
+/* BUTTON */
+.btn{
+margin-top:30px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff3b6f;
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+position:relative;
+}
+.btn:hover{background:#ffe1ea;}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-20px;
+color:red;
+animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* TYPING */
+#typing{
+border-right:3px solid white;
+padding-right:5px;
+white-space:nowrap;
+overflow:hidden;
+}
+
+/* FIREWORKS */
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s linear infinite;
+}
+@keyframes explode{
+0%{transform:scale(0);}
+100%{transform:scale(30);opacity:0;}
+}
+
+/* RING */
+.ring{
+font-size:120px;
+animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+/* LOVE LETTER POPUP */
+.popup{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.letter{
+background:white;
+color:#ff3b6f;
+padding:40px;
+border-radius:20px;
+max-width:500px;
+text-align:center;
+animation:pop 0.5s;
+}
+@keyframes pop{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* ROSE PETALS */
+.petal{
+position:fixed;
+top:-20px;
+font-size:24px;
+animation:fall 8s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="song" loop autoplay>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="playSong()">Play Song 🎵</button>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="letter">
+<h2>My Love Letter 💌</h2>
+<p>
+Ayushi,  
+You are my dream, my destiny, my forever.  
+Every heartbeat of mine whispers your name.  
+I love you endlessly.
+</p>
+<br>
+<button class="btn" onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<section>
+<h1>Ayushi ❤️</h1>
+<h2 id="typing"></h2>
+<button class="btn" onclick="openPopup()">Read Love Letter 💌</button>
+<button class="btn" onclick="scrollToSection(1)">Our Story ↓</button>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+<h2>Our Love Story</h2>
+<p>
+You walked into my life like a beautiful miracle.  
+Every moment with you feels magical.  
+I promise to love you today, tomorrow, and forever.
+</p>
+<button class="btn" onclick="scrollToSection(2)">Promise ↓</button>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+<h2>My Promise To You</h2>
+<p>
+I promise to hold your hand through every storm,  
+to celebrate every smile,  
+and to always choose you.
+</p>
+<button class="btn" onclick="scrollToSection(3)">One Question ↓</button>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+<div class="ring">💍</div>
+<h1>Will You Marry Me?</h1>
+<div>
+<button class="btn" onclick="sayYes()">Yes ❤️</button>
+<button class="btn" id="noBtn">No 😜</button>
+</div>
+</section>
+
+<script>
+
+/* MUSIC */
+function playSong(){
+document.getElementById("song").play();
+}
+
+/* SCROLL */
+function scrollToSection(n){
+document.querySelectorAll("section")[n].scrollIntoView({behavior:"smooth"});
+}
+
+/* TYPING */
+const text="You Are My Forever Love 💖";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,100);
+}
+}
+typing();
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+/* ROSE PETALS */
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌹";
+p.style.left=Math.random()*100+"vw";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),8000);
+},500);
+
+/* FIREWORKS */
+function bigFireworks(){
+for(let i=0;i<80;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+/* YES */
+function sayYes(){
+bigFireworks();
+alert("I Love You Ayushi ❤️ Forever & Always!");
+}
+
+/* NO BUTTON RUNS */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+});
+
+/* POPUP */
+function openPopup(){
+document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
